@@ -1,0 +1,56 @@
+name: Playwright-Cucumber Tests
+
+on:
+  #push:
+    #branches:
+    #  - main
+  #pull_request:
+    #branches:
+    #  - main
+  workflow_dispatch:
+  #schedule:
+    #- cron: '0 0 * * *' # Every day at 00:00 UTC (7AM VN time)
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        browser: [chromium, firefox, webkit]
+    name: Run Cucumber on ${{ matrix.browser }}
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ github.ref_name }}
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 'lts/*'
+
+    - name: Install dependencies
+      run: |
+        npm install
+        npx playwright install --with-deps
+        npm install playwright @cucumber/cucumber
+
+    - name: Run Tests
+      run: npx cucumber-js --config cucumber.cjs --format @cucumber/pretty-formatter
+    
+    - name: Generate Final HTML Report
+      if: ${{ always() && !cancelled() }}
+      run: npm run generate-report
+    
+    - name: Upload Final Report
+      if: ${{ always() && !cancelled() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: cucumber-html-report-${{ github.run_id }}-${{ matrix.browser }}
+        path: report/html/
+        
+    env:
+        BASE_URL: ${{ secrets.BASE_URL }}
+        USERNAME: ${{ secrets.USERNAME }}
+        PASSWORD: ${{ secrets.PASSWORD }}
+        BROWSER: ${{ matrix.browser }}

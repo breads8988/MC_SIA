@@ -1,0 +1,19 @@
+{
+    "compilerOptions": {
+      "target": "ES6",
+      "module": "CommonJS",
+      "types": ["@playwright/test", "@cucumber/cucumber"],
+      "moduleResolution": "node",
+      "strict": true,
+      "esModuleInterop": true,
+      "outDir": "dist",
+      "baseUrl": "./",
+      "paths": {
+        "@pages/*": ["src/pages/*"],
+        "@steps/*": ["src/steps/*"],
+        "@support/*": ["src/support/*"]
+      }
+    },
+    "include": ["src/**/*", "saveAuth/saveStorage.ts"],
+    //"exclude": ["dist", "node_modules"]
+}  
