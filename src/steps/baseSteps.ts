@@ -51,7 +51,6 @@ Then('The {string} button should be {string}', async function (this: CustomWorld
 Then('I verify radio button', async function (this: CustomWorld, dataTable: DataTable) {
   for (const row of dataTable.hashes()) {
     const fieldName = row['Field Name'];
-    console.log('Reached this point');
     const value = row['Value'];
     const status = row['Status'];
     await this.basePage.VerifyGeneralRadioButtonStatus(fieldName, value, status);
