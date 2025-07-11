@@ -10,30 +10,30 @@ class BasePage {
   //#region Dynamic XPath locators
 
   // General fields
-  placeholderGeneralFieldName = (placeholder: string): Locator => this.page.locator(`//input[@placeholder="${placeholder}"]`);
-  txtGeneralFieldName = (fieldName: string): Locator => this.page.locator(`//label[normalize-space(text())="${fieldName}"]`);
-  txtGeneralInputField = (fieldName: string): Locator => this.txtGeneralFieldName(fieldName).locator('xpath=//following-sibling::input');
-  generalFieldTitle = (fieldName: string): Locator => this.page.locator(`//b[contains(text(),'${fieldName}')]`);
-  generalField = (fieldName: string): Locator => this.page.locator(`//label[contains(text(),'${fieldName}')]//following::input[1]`);
-  generalFieldError = (section: string, error: string): Locator => this.generalFieldSection(section).locator(`xpath=/p[contains(text(),'${error}')]`);
-  generalFieldSection = (section: string): Locator => this.page.locator(`//h2[contains(text(),'${section}')]`);
-  btnGeneral = (buttonName: string): Locator => this.page.locator(`//input[@type="submit" and @value="${buttonName}"]`);
-  radGeneralRadioField = (fieldName: string, value: string): Locator =>
+  placeholderGeneralFieldName = (placeholder: string) => this.page.locator(`//input[@placeholder="${placeholder}"]`);
+  txtGeneralFieldName = (fieldName: string) => this.page.locator(`//label[normalize-space(text())="${fieldName}"]`);
+  txtGeneralInputField = (fieldName: string) => this.txtGeneralFieldName(fieldName).locator('xpath=//following-sibling::input');
+  generalFieldTitle = (fieldName: string) => this.page.locator(`//b[contains(text(),'${fieldName}')]`);
+  generalField = (fieldName: string) => this.page.locator(`//label[contains(text(),'${fieldName}')]//following::input[1]`);
+  generalFieldError = (section: string, error: string) => this.generalFieldSection(section).locator(`xpath=/p[contains(text(),'${error}')]`);
+  generalFieldSection = (section: string) => this.page.locator(`//h2[contains(text(),'${section}')]`);
+  btnGeneral = (buttonName: string) => this.page.locator(`//input[@type="submit" and @value="${buttonName}"]`);
+  radGeneralRadioField = (fieldName: string, value: string) =>
     this.page.locator(`//label[normalize-space(text())="${fieldName}"]/..//input[@type="radio" and @value="${value}"]`);
-  cbxGeneralCheckboxfield = (fieldName: string): Locator => this.page.locator(`//label[contains(text(),'${fieldName}')]`);
-  btnGeneralButtonSection = (section: string, fieldName: string, index = 1): Locator =>
+  cbxGeneralCheckboxfield = (fieldName: string) => this.page.locator(`//label[contains(text(),'${fieldName}')]`);
+  btnGeneralButtonSection = (section: string, fieldName: string, index = 1) =>
     this.generalFieldSection(section).locator(`xpath=//following::form[${index}]/button[contains(text(),'${fieldName}')]`);
   generalUrlTab = (url: string, tabName: string): string => `${url}/${tabName}`;
-  generalTab = (fieldName: string): Locator => this.page.locator(`//a[contains(text(),'${fieldName}')]`);
+  generalTab = (fieldName: string) => this.page.locator(`//a[contains(text(),'${fieldName}')]`);
 
   //Dropdownlist General 
-  ddlGeneralField = (fieldName: string): Locator => this.page.locator(`//h4[contains(text(),'${fieldName}')]/following::div[1]//form/*/div[1]`);
-  ddlGeneralOption = (fieldName: string, option: string): Locator => this.ddlGeneralField(fieldName).locator(`xpath=//button[contains(text(),'${option}')]`);
-  ddlGeneralOptionList = (fieldName: string): Locator => this.ddlGeneralField(fieldName).locator(`xpath=//button[@role='option']`);
-  ddlGeneralOptionSelected = (fieldName: string): Locator => this.ddlGeneralField(fieldName).locator(`xpath=.//button[1]`);
+  ddlGeneralField = (fieldName: string) => this.page.locator(`//h4[contains(text(),'${fieldName}')]/following::div[1]//form/*/div[1]`);
+  ddlGeneralOption = (fieldName: string, option: string) => this.ddlGeneralField(fieldName).locator(`xpath=//button[contains(text(),'${option}')]`);
+  ddlGeneralOptionList = (fieldName: string) => this.ddlGeneralField(fieldName).locator(`xpath=//button[@role='option']`);
+  ddlGeneralOptionSelected = (fieldName: string) => this.ddlGeneralField(fieldName).locator(`xpath=.//button[1]`);
   
   //Alert
-  alertMessage = (message: string): Locator => this.page.locator(`//div[contains(@class,'alert-content')]//span[contains(text(),'${message}')]`);
+  alertMessage = (message: string) => this.page.locator(`//div[contains(@class,'alert-content')]//span[contains(text(),'${message}')]`);
   //#endregion
 
   //#region Common methods

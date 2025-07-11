@@ -7,16 +7,23 @@ class DashboardPage extends BasePage {
   }
 
   // Define dynamic XPath locators
-  txtGeneralCardName = (cardName: string) =>
-    this.page.locator(`//h5[contains(text(),'${cardName}')]//ancestor::div[@class='card mt-4 top-card']`);
+  ddlKeyword = () => this.page.locator(`//select[@name="filter_attribute_name"]`);
+  ddlOption = (option: string) => this.ddlKeyword().locator(`xpath=.//option[contains(text(),'${option}')]`);
 
   // Actions
-  async VerifyGeneralDashboardCardStatus(cardName: string, status: string): Promise<void> {
-    await this.getStatusCheckFunction(status, this.txtGeneralCardName(cardName))();
+  async ClickDropdown(): Promise<void> {
+    await this.ddlKeyword().waitFor({ state: 'visible' });
+    await this.ddlKeyword().click();
   }
 
-  async SelectCard(cardName: string): Promise<void> {
-    await this.txtGeneralCardName(cardName).click();
+  async VerifyDropdownOption(option: string): Promise<void> {
+    await expect.soft(this.ddlOption(option)).toHaveCount(1);
+  }
+
+  async SelectDropdownOption(option: string): Promise<void> {
+    await this.ddlKeyword().selectOption({ label: option });
+    const isSelected = await this.ddlOption(option).evaluate((el: HTMLOptionElement) => el.selected);
+    expect(isSelected).toBe(true);
   }
 }
 

@@ -1,15 +1,22 @@
 Feature: Dashboard Function
     Background:
-        Given Given I login as "bo"
-        
-    @smoke00  @regression @dashboard
-    Scenario: Verify status card on dashboard page by default
-        Given I am on the dashboard page
-        Then I verify the status card
-            | Card Name               | Status  |
-            | Elements                | visible |
-            | Forms                   | visible |
-            | Alerts, Frame & Windows | visible |
-            | Widgets                 | visible |
-            | Interactions            | visible |
-            | Book Store Application  | visible |
+
+    @smoke  @regression
+    Scenario: Verify dropdown attribute option
+        Given I login as "bo"
+        When I open the dropdown menu
+        Then I verify dropdown option
+            | Option           |
+            | Select a keyword |
+            | Bag Tag No.      |
+            | WorldTracer No.  |
+            | AI Treatment     |
+            | AI Status        |
+            | V Treatment      |
+            | V Status         |
+
+    @dashboard
+    Scenario: I select dropdown option
+        Given I login as "bo"
+        #When I open the dropdown menu
+        And I select dropdown "Bag Tag No." option
