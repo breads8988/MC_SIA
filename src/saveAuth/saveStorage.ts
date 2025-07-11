@@ -1,10 +1,11 @@
 import { chromium } from '@playwright/test';
 import fs from 'fs';
-import { config, Role } from '../src/support/config';
+import { config, Role } from '../support/config';
+import { getBrowserInstance } from '../support/browserFactory';
 
 // Hàm kiểm tra trạng thái phiên
 const isSessionValid = (role: Role): boolean => {
-  const filePath = `saveAuth/session/${role}.json`;
+  const filePath = `src/saveAuth/session/${role}.json`;
   if (fs.existsSync(filePath)) {
     const stats = fs.statSync(filePath);
     const modified = stats.mtime;
@@ -25,8 +26,8 @@ export const loginAndSaveSession = async (role: Role) => {
   if (isSessionValid(role)) return;
 
   const creds = config.credentials[role];
-  const browser = await chromium.launch({ headless: false });
-  const context = await browser.newContext();
+  const browser = await getBrowserInstance();
+  const context = await browser.newContext({ viewport: null });
   const page = await context.newPage();
 
   await page.goto(config.baseUrl + '/users/sign_in');
@@ -35,7 +36,7 @@ export const loginAndSaveSession = async (role: Role) => {
   await page.click('input[type="submit"]');
   await page.waitForLoadState('networkidle');
 
-  await context.storageState({ path: `saveAuth/session/${role}.json` });
+  await context.storageState({ path: `src/saveAuth/session/${role}.json` });
   await browser.close();
 
   console.log(`✅ Saved session for ${role}`);
