@@ -17,7 +17,7 @@ class BasePage {
   generalField = (fieldName: string): Locator => this.page.locator(`//label[contains(text(),'${fieldName}')]//following::input[1]`);
   generalFieldError = (section: string, error: string): Locator => this.generalFieldSection(section).locator(`xpath=/p[contains(text(),'${error}')]`);
   generalFieldSection = (section: string): Locator => this.page.locator(`//h2[contains(text(),'${section}')]`);
-  btnGeneral = (buttonName: string): Locator => this.page.locator(`//button[normalize-space(text())="${buttonName}"]`);
+  btnGeneral = (buttonName: string): Locator => this.page.locator(`//input[@type="submit" and @value="${buttonName}"]`);
   radGeneralRadioField = (fieldName: string, value: string): Locator =>
     this.page.locator(`//label[normalize-space(text())="${fieldName}"]/..//input[@type="radio" and @value="${value}"]`);
   cbxGeneralCheckboxfield = (fieldName: string): Locator => this.page.locator(`//label[contains(text(),'${fieldName}')]`);
@@ -31,6 +31,9 @@ class BasePage {
   ddlGeneralOption = (fieldName: string, option: string): Locator => this.ddlGeneralField(fieldName).locator(`xpath=//button[contains(text(),'${option}')]`);
   ddlGeneralOptionList = (fieldName: string): Locator => this.ddlGeneralField(fieldName).locator(`xpath=//button[@role='option']`);
   ddlGeneralOptionSelected = (fieldName: string): Locator => this.ddlGeneralField(fieldName).locator(`xpath=.//button[1]`);
+  
+  //Alert
+  alertMessage = (message: string): Locator => this.page.locator(`//div[contains(@class,'alert-content')]//span[contains(text(),'${message}')]`);
   //#endregion
 
   //#region Common methods
@@ -177,6 +180,16 @@ class BasePage {
 
   async ClickGeneralTab(fieldName: string): Promise<void> {
     await this.generalTab(fieldName).click();
+  }
+  //#endregion
+
+  //#region Alert
+  async VerifyAlertMessageIsDisplayed(message: string): Promise<void> {
+    await expect.soft(this.alertMessage(message)).toBeVisible();
+  }
+
+  async VerifyAlertMessageIsHidden(message: string): Promise<void> {
+    await expect.soft(this.alertMessage(message)).toBeHidden();
   }
   //#endregion
 }

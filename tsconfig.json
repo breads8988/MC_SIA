@@ -14,6 +14,6 @@
         "@support/*": ["src/support/*"]
       }
     },
-    "include": ["src/**/*", "saveAuth/saveStorage.ts"],
+    "include": ["src/**/*", "src/saveAuth/saveStorage.ts"],
     //"exclude": ["dist", "node_modules"]
 }  

@@ -5,6 +5,7 @@ const result = dotenv.config();
 
 export const config = {
   baseUrl: process.env.BASE_URL!,
+  headless: process.env.HEADLESS === 'true',
   credentials: {
     admin: {
       username: process.env.USERNAME_ADMIN!,

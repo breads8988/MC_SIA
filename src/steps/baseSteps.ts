@@ -29,7 +29,15 @@ Given('I am on the dashboard page', async function (this: CustomWorld) {
   if (!this.config.baseUrl) {
     throw new Error('Base URL is not defined');
   }
-  await this.basePage.NavigateTo(this.config.baseUrl);
+  await this.launchBrowserWithoutStorage();
+});
+
+When('I enter {string} into the {string} field', async function (this: CustomWorld, value: string, fieldName: string) {
+  await this.basePage.FillInGeneralInputField(fieldName, value);
+});
+
+When('I click the {string} button', async function (this: CustomWorld, fieldName: string) {
+  await this.basePage.ClickButton(fieldName);
 });
 
 Then('The {string} text field should be {string}', async function (this: CustomWorld, fieldName: string, status: string) {
@@ -56,4 +64,12 @@ Then('The {string} radio button is {string} status', async function (this: Custo
 
 When('I choose the {string} option under the {string} radio button', async function (this: CustomWorld, value: string, fieldName: string) {
   await this.basePage.SelectGeneralRadioButton(fieldName, value);
+});
+
+Then('The alert {string} message is {string}', async function (this: CustomWorld, message: string, status: string) {
+  if (status.toLowerCase() === 'visible') {
+    await this.basePage.VerifyAlertMessageIsDisplayed(message);
+  } else {
+    await this.basePage.VerifyAlertMessageIsHidden(message);
+  }
 });

@@ -11,7 +11,6 @@ module.exports = {
       'json:report/cucumber-report.json',
       '@cucumber/pretty-formatter'
     ],
-    "publishQuiet": false,
     paths: ['src/features/**/*.feature'],
     tags: '',
     parallel: 1,
