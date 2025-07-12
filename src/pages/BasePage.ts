@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { dropdownFieldMap } from '../common/mappings/dropdown';
 
 class BasePage {
   protected page: Page;

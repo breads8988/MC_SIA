@@ -1,11 +1,11 @@
 Feature: Dashboard Function
     Background:
 
-    @smoke  @regression
+    @smoke  @regression @dashboard
     Scenario: Verify dropdown attribute option
         Given I login as "bo"
-        When I open the dropdown menu
-        Then I verify dropdown option
+        When I open the "Filter Attribute" dropdown
+        Then I verify option list in the "Filter Attribute" dropdown
             | Option           |
             | Select a keyword |
             | Bag Tag No.      |
@@ -19,4 +19,4 @@ Feature: Dashboard Function
     Scenario: I select dropdown option
         Given I login as "bo"
         #When I open the dropdown menu
-        And I select dropdown "Bag Tag No." option
+        And I select "Bag Tag No." option in the "Filter Attribute" dropdown

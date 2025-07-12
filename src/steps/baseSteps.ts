@@ -1,7 +1,7 @@
 import { Given, When, Then, DataTable } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { CustomWorld } from '../support/world';
-import { Utils } from '../common/utils';
+import { Utils } from '../common/utils/utils';
 import { Role, config } from '../support/config';
 
 Given('I test Utils', async function (this: CustomWorld) {
