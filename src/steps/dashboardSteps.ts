@@ -2,14 +2,17 @@ import { Given, When, Then, DataTable } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { CustomWorld } from '../support/world';
 
-Then('I verify the status card', async function (this: CustomWorld, dataTable: DataTable) {
-    for (const row of dataTable.hashes()) {
-      const cardName = row['Card Name'];
-      const status = row['Status'];
-      await this.dashboardPage.VerifyGeneralDashboardCardStatus(cardName, status);
-    }
-  });
+When('I open the {string} dropdown', async function (this: CustomWorld, fieldName: string) {
+  await this.dashboardPage.ClickDropdown(fieldName);
+});
 
-When('I select the {string} card', async function (this: CustomWorld, cardName: string) {
-    await this.dashboardPage.SelectCard(cardName);
-  });
+When('I select {string} option in the {string} dropdown', async function (this: CustomWorld, option: string, fieldName: string) {
+  await this.dashboardPage.SelectDropdownOption(fieldName, option);
+});
+
+Then('I verify option list in the {string} dropdown', async function (this: CustomWorld, fieldName: string, dataTable: DataTable) {
+  for (const row of dataTable.hashes()) {
+    const option = row['Option'];
+    await this.dashboardPage.VerifyDropdownOption(fieldName, option);
+  }
+});
