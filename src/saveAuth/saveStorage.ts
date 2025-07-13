@@ -1,29 +1,41 @@
-import { chromium } from '@playwright/test';
 import fs from 'fs';
 import { config, Role } from '../support/config';
 import { getBrowserInstance } from '../support/browserFactory';
 
 // Hàm kiểm tra trạng thái phiên
-const isSessionValid = (role: Role): boolean => {
+export const isSessionValid = async (role: Role): Promise<boolean> => {
   const filePath = `src/saveAuth/session/${role}.json`;
-  if (fs.existsSync(filePath)) {
-    const stats = fs.statSync(filePath);
-    const modified = stats.mtime;
-    const expired = Date.now() - modified.getTime() > 1000 * 60 * 60 * 2; // >2h
-    if (!expired) {
-      console.log(`✅ Session for ${role} is still valid.`);
-      return true;
-    }
-    console.log(`🔁 Session for ${role} expired. Recreating...`);
-  } else {
+
+  if (!fs.existsSync(filePath)) {
     console.log(`📁 Session for ${role} not found. Creating...`);
+    return false;
   }
-  return false;
+
+  // Dùng context từ session đã lưu để kiểm tra
+  const browser = await getBrowserInstance();
+  const context = await browser.newContext({
+    storageState: filePath,
+    viewport: null
+  });
+  const page = await context.newPage();
+
+  await page.goto(config.baseUrl + '/claims', { waitUntil: 'networkidle' });
+
+  const currentUrl = page.url();
+  await browser.close();
+
+  if (currentUrl.includes('/users/sign_in')) {
+    console.log(`🔁 Session for ${role} is expired (redirected to signin).`);
+    return false;
+  }
+
+  console.log(`✅ Session for ${role} is still valid.`);
+  return true;
 };
 
 // Hàm chính để đăng nhập và lưu phiên
 export const loginAndSaveSession = async (role: Role) => {
-  if (isSessionValid(role)) return;
+  if (await isSessionValid(role)) return;
 
   const creds = config.credentials[role];
   const browser = await getBrowserInstance();
