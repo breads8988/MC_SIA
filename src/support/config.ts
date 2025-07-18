@@ -6,6 +6,8 @@ const result = dotenv.config();
 export const config = {
   baseUrl: process.env.BASE_URL!,
   headless: process.env.HEADLESS === 'true',
+  clientId: process.env.CLIENT_ID!,
+  clientSecret: process.env.CLIENT_SECRET!,
   credentials: {
     admin: {
       username: process.env.USERNAME_ADMIN!,

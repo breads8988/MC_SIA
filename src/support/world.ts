@@ -7,6 +7,8 @@ import BasePage from '../pages/BasePage';
 import HeaderPage from '../pages/HeaderPage';
 import { getBrowserInstance } from '../support/browserFactory';
 import path from 'path';
+import { AxiosResponse } from 'axios';
+
 // Set default timeout for all steps
 setDefaultTimeout(30000);
 
@@ -15,6 +17,7 @@ export class CustomWorld extends World {
   context!: BrowserContext;
   page!: Page;
   role!: Role;
+  response!: AxiosResponse;
 
   dashboardPage!: DashboardPage;
   basePage!: BasePage;
