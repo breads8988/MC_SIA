@@ -32,9 +32,13 @@ report/
 # VS Code
 .vscode/
 
-# Environment files
-.env
+# SaveAuth
+SaveAuth.*
 
 # System files
 .DS_Store
 Thumbs.db
+
+# Prettier
+.prettierignore
+.prettierrc
