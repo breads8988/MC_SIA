@@ -38,3 +38,7 @@ SaveAuth.*
 # System files
 .DS_Store
 Thumbs.db
+
+# Prettier
+.prettierignore
+.prettierrc

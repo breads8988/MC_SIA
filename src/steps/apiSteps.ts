@@ -1,42 +1,105 @@
-import { Given, When, Then, DataTable } from '@cucumber/cucumber';
-import { expect } from '@playwright/test';
-import { CustomWorld } from '../support/world';
-import { Utils } from '../common/utils/utils';
-import { Role, config } from '../support/config';
-import assert from 'assert';
-import { claimService } from '../support/api/apiHandlers/claimHandler';   
+import { Given, When, Then } from "@cucumber/cucumber";
+import assert from "assert";
+import { Utils } from "../common/utils/utils";
+import { apiRegistry, buildPayload, buildPartialPayload } from "../support/api/apiManager";
 
-let response: any;
-let error: any;
+// ========== GIVEN ========== //
 
-When('I create a new claim without auth', async () => {
-  try {
-    response = await claimService.create({ skipAuth: true });
-  } catch (err: any) {
-    error = err;
-    console.log('Status code:', err.response?.status); // 401
-    console.log('Response body:', err.response?.data); // { error: "Unauthorized." }
-  }
+Given("I build {string} payload", function (type: string) {
+    let world_tracer = Utils.generateWorldTracer();
+    let params = {
+        world_tracer: world_tracer,
+        world_tracer_date: Utils.currentDate(),
+        bag_tags: Utils.generateBagTag(),
+        file_reference_number: world_tracer,
+    };
+    this.requestPayload = buildPayload(type, params);
 });
 
-When('I create a new claim successfully', async () => {
-  try {
-    response = await claimService.create();
-    error = null;
-  } catch (err) {
-    error = err;
-  }
+Given("I build {string} payload with:", function (type: string, dataTable) {
+    const params = dataTable.rowsHash(); // convert table -> object
+    this.requestPayload = buildPayload(type, params);
+    //console.log(`[${type} payload]:`, this.requestPayload);
 });
 
-Then('The response status should be {int}', (status: number) => {
-  assert.strictEqual(response.status, status);
+// ========== WHEN ========== //
+
+When("I create a new {string} without auth", async function (resource: string) {
+    const registry = apiRegistry[resource as keyof typeof apiRegistry];
+    try {
+        this.response = await registry.service.create({ skipAuth: true }, this.requestPayload);
+        this.error = null;
+    } catch (err: any) {
+        this.error = err;
+    }
 });
 
-Then('The response status error should be {int}', (status: number) => {
-    assert.strictEqual(error?.response?.status, status);
-  });
+When("I create a new {string} successfully", async function (resource: string) {
+    const registry = apiRegistry[resource as keyof typeof apiRegistry];
+    this.response = await registry.service.create({}, this.requestPayload);
+});
 
-Then('I should get Unauthorized error', () => {
-  assert.strictEqual(error?.response?.status, 401);
-  console.log('Response Status Code:', error?.response?.status);
+// ========== READ (GET) ========== //
+When("I get all {string}", async function (resource: string) {
+    const registry = apiRegistry[resource as keyof typeof apiRegistry];
+    this.response = await registry.service.getAll({});
+});
+
+When("I get {string} by id {string}", async function (resource: string, id: string) {
+    const registry = apiRegistry[resource as keyof typeof apiRegistry];
+    this.response = await registry.service.getById(id, {});
+});
+
+// ========== UPDATE (PUT/PATCH) ========== //
+
+When("I update {string} with id {string}", async function (resource: string, id: string) {
+    const registry = apiRegistry[resource as keyof typeof apiRegistry];
+    this.response = await registry.service.update(id, buildPartialPayload(resource, this.requestPayload));
+});
+
+When("I partially update {string} with id {string}", async function (resource: string, id: string) {
+    const registry = apiRegistry[resource as keyof typeof apiRegistry];
+    this.response = await registry.service.partialUpdate(id, buildPartialPayload(resource, this.requestPayload));
+});
+
+// ========== DELETE ========== //
+
+When("I delete {string} by id {string}", async function (resource: string, id: string) {
+    const registry = apiRegistry[resource as keyof typeof apiRegistry];
+    this.response = await registry.service.delete(id, {});
+});
+
+// ========== THEN ========== //
+Then("The response status should be '{int}'", function (status: number) {
+    assert.strictEqual(this.response?.status, status);
+});
+
+Then("The response status error should be '{int}'", function (status: number) {
+    assert.strictEqual(this.error?.response?.status, status);
+});
+
+Then("I should get Unauthorized error", function () {
+    assert.strictEqual(this.error?.response?.status, 401);
+    assert.strictEqual(this.error?.response?.data?.error, 'Unauthorized.');
+    console.log("Response Status Code:", this.error?.response?.status);
+});
+
+// Check response with full expected JSON (path)
+Then('The response data should match {string}', function (expectedPath: string) {
+    if (!this.response) throw new Error('Response not found!');
+    const expected = Utils.loadJson(expectedPath);
+    Utils.assertJsonEqual(this.response.data, JSON.stringify(expected));
+});
+
+// Check partial JSON with dynamic params
+Then('The response should contain:', function (dataTable) {
+    if (!this.response) throw new Error('Response not found!');
+    const expectedSubset = dataTable.rowsHash(); // key-value từ feature
+    Utils.assertJsonContains(this.response.data, JSON.stringify(expectedSubset));
+});
+
+// Check 1 field cụ thể
+Then('The response field {string} should be {string}', function (path: string, expectedValue: string) {
+    if (!this.response) throw new Error('Response not found!');
+    Utils.assertFieldEqual(this.response.data, path, expectedValue);
 });
