@@ -40,7 +40,11 @@ Feature: Test Common Function
     Scenario: Verify API response
         Given I create a new "claim" successfully
         Then The response status should be '200'
-        Then The response field "cases[0].bag_tags" should be "QA160501"
+        Then The response field "cases[0].bag_tag" should be "QA180700"
+        Then The response should contain:
+            | cases[0].bag_tag           | QA180700   |
+            | cases[0].world_tracer      | QAQAQ18070 |
+            | cases[0].world_tracer_date | 2025-03-28 |
 
     @api
     Scenario: Verify API response with dynamic payload

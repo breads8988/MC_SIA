@@ -1,5 +1,4 @@
 import assert from 'assert';
-import { isMatch } from 'lodash';
 import fs from 'fs';
 import path from 'path';
 
@@ -122,7 +121,6 @@ export class Utils {
         const now = new Date();
         const day = String(now.getDate()).padStart(2, "0"); // 2 chữ số
         const month = String(now.getMonth() + 1).padStart(2, "0"); // tháng (0-index)
-        //const random2 = String(Math.floor(Math.random() * 100)).padStart(2, '0');
         return `QA${day}${month}${this.randomDigit(2)}:test`;
     }
 
@@ -130,11 +128,14 @@ export class Utils {
         return `QAQAQ${this.randomDigit(5)}`;
     }
 
+    //#endregion
+
+    //#region JSON Utilities
     static getValueByPath(obj: any, path: string): any {
         const keys = path.split(".");
         return keys.reduce((currentObj, key) => {
             if (!currentObj) return undefined;
-            const arrayMatch = key.match(/(\w+)\[(\d+)\]/);
+            const arrayMatch = key.match(/^(\w+)\[(\d+)\]$/);
             if (arrayMatch) {
                 const arrayName = arrayMatch[1];
                 const index = parseInt(arrayMatch[2], 10);
@@ -165,12 +166,18 @@ export class Utils {
     /**
      * So sánh partial JSON (subset)
      */
+
     static assertJsonContains(actual: any, expectedJson: string) {
         const expected = JSON.parse(expectedJson);
-        if (!isMatch(actual, expected)) {
-            console.error('Expected subset:', expected);
-            console.error('Actual response:', actual);
-            throw new Error('Response data does not match expected subset');
+        for (const [pathKey, expectedValue] of Object.entries(expected)) {
+            const actualValue = Utils.getValueByPath(actual, pathKey);
+            if (actualValue === undefined) {
+                console.error(`❌ Path not found: ${pathKey}`);
+                throw new Error(`Path '${pathKey}' not found in response`);
+            }
+            assert.strictEqual(String(actualValue), String(expectedValue),
+                `Mismatch at '${pathKey}': expected '${expectedValue}', but got '${actualValue}'`
+            );
         }
         console.log('✅ Partial response matches');
     }
@@ -180,11 +187,7 @@ export class Utils {
      */
     static assertFieldEqual(actual: any, path: string, expectedValue: string) {
         const value = Utils.getValueByPath(actual, path);
-        assert.strictEqual(
-            value,
-            expectedValue,
-            `Expected ${path} = ${expectedValue}, but got ${value}`
-        );
+        assert.strictEqual(value, expectedValue, `Expected ${path} = ${expectedValue}, but got ${value}`);
         console.log(`✅ Field ${path} matches: ${expectedValue}`);
     }
 
