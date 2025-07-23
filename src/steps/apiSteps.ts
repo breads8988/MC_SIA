@@ -92,10 +92,11 @@ Then('The response data should match {string}', function (expectedPath: string) 
 });
 
 // Check partial JSON with dynamic params
+
 Then('The response should contain:', function (dataTable) {
     if (!this.response) throw new Error('Response not found!');
-    const expectedSubset = dataTable.rowsHash(); // key-value từ feature
-    Utils.assertJsonContains(this.response.data, JSON.stringify(expectedSubset));
+    const expectedSubset = dataTable.rowsHash();
+    Utils.assertJsonContains(this.response.data, expectedSubset);
 });
 
 // Check 1 field cụ thể
