@@ -36,7 +36,7 @@ Feature: Test Common Function
             | QA160501 | QAQAQ12345   |
             | QA160501 | QAQAQ54321   |
 
-    @api1
+    @api
     Scenario: Verify API response
         Given I create a new "claim" successfully
         Then The response status should be '200'

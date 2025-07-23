@@ -157,6 +157,7 @@ export class Utils {
         const raw = fs.readFileSync(fullPath, 'utf-8');
         return JSON.parse(raw);
     }
+
     static assertJsonEqual(actual: any, expectedJson: string) {
         const expected = JSON.parse(expectedJson);
         assert.deepStrictEqual(actual, expected);
@@ -167,13 +168,11 @@ export class Utils {
      * So sánh partial JSON (subset)
      */
 
-    static assertJsonContains(actual: any, expectedJson: string) {
-        const expected = JSON.parse(expectedJson);
+    static assertJsonContains(actual: any, expected: Record<string, any>) {
         for (const [pathKey, expectedValue] of Object.entries(expected)) {
             const actualValue = Utils.getValueByPath(actual, pathKey);
             if (actualValue === undefined) {
-                console.error(`❌ Path not found: ${pathKey}`);
-                throw new Error(`Path '${pathKey}' not found in response`);
+                throw new Error(`❌ Path '${pathKey}' not found in response`);
             }
             assert.strictEqual(String(actualValue), String(expectedValue),
                 `Mismatch at '${pathKey}': expected '${expectedValue}', but got '${actualValue}'`
