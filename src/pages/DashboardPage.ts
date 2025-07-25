@@ -9,41 +9,31 @@ class DashboardPage extends BasePage {
 
     // Define dynamic XPath locators
     //ddlKeyword = () => this.page.locator(`//select[@name="filter_attribute_name"]`);
-    ddlKeyword = (fieldName: string) =>
-        this.page.locator(`//select[@name="${fieldName}"]`);
-    ddlOption = (fieldName: string, option: string) =>
-        this.ddlKeyword(fieldName).locator(
-            `xpath=.//option[contains(text(),'${option}')]`,
-        );
+    ddlKeyword = (fieldName: string) => this.page.locator(`//select[@id="${fieldName}"]`);
+    ddlOption = (fieldName: string, option: string) => this.ddlKeyword(fieldName).locator(`xpath=.//option[contains(text(),'${option}')]`);
 
     // Actions
     async ClickDropdown(fieldName: string): Promise<void> {
         let id = dropdownFieldMap[fieldName];
         if (!id) {
-            throw new Error(
-                `❌ Cannot find mapping for field name "${fieldName}"`,
-            );
+            throw new Error(`❌ Cannot find mapping for field name "${fieldName}"`);
         }
-        await this.ddlKeyword(id).waitFor({ state: "visible" });
+        await this.ddlKeyword(id).waitFor({ state: 'visible' });
         await this.ddlKeyword(id).click();
     }
 
-    async VerifyDropdownOption(
-        fieldName: string,
-        option: string,
-    ): Promise<void> {
+    async VerifyDropdownOption(fieldName: string, option: string): Promise<void> {
         let id = dropdownFieldMap[fieldName];
         await expect.soft(this.ddlOption(id, option)).toHaveCount(1);
     }
 
     async SelectDropdownOption(fieldName: string, option: string): Promise<void> {
-        let id = dropdownFieldMap[fieldName];
+        let id = dropdownFieldMap[fieldName]; console.log(id, "and", option);
         await this.ddlKeyword(id).selectOption({ label: option });
-        const isSelected = await this.ddlOption(id, option).evaluate(
-            (el: HTMLOptionElement) => el.selected,
-        );
+        const isSelected = await this.ddlOption(id, option).evaluate((el: HTMLOptionElement) => el.selected);
         expect(isSelected).toBe(true);
     }
+
 }
 
 export default DashboardPage;

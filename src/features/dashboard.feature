@@ -17,4 +17,6 @@ Feature: Dashboard Function
 
     @dashboard5
     Scenario: I select dropdown option
+        Given I login as "bo"
+        #When I open the dropdown menu
         And I select "Bag Tag No." option in the "Filter Attribute" dropdown

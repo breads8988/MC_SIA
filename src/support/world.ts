@@ -5,6 +5,7 @@ import { loginAndSaveSession } from "../saveAuth/saveStorage";
 import DashboardPage from "../pages/DashboardPage";
 import BasePage from "../pages/BasePage";
 import HeaderPage from "../pages/HeaderPage";
+import ClaimDetailPage from "../pages/ClaimDetailPage";
 import { getBrowserInstance } from "../support/browserFactory";
 import path from "path";
 import { AxiosResponse } from "axios";
@@ -18,19 +19,16 @@ export class CustomWorld extends World {
     page!: Page;
     role!: Role;
 
-    requestPayload?: Record<string, any>;
-    response!: AxiosResponse;
-    error?: any;
-
     dashboardPage!: DashboardPage;
     basePage!: BasePage;
     headerPage!: HeaderPage;
+    claimDetailPage!: ClaimDetailPage;
 
     config = config;
 
     async launchBrowserWithoutStorage() {
         this.browser = await getBrowserInstance();
-        this.context = await this.browser.newContext({ viewport: null });
+        this.context = await this.browser.newContext({ viewport: null, strictSelectors: true, });
         this.page = await this.context.newPage();
         await this.page.goto(this.config.baseUrl);
         this.initPages();
@@ -38,11 +36,7 @@ export class CustomWorld extends World {
     }
 
     async launchBrowserWithStorage(role: Role) {
-        const storageFile = path.resolve(
-            __dirname,
-            "../saveAuth/session",
-            `${role}.json`,
-        );
+        const storageFile = path.resolve(__dirname, '../saveAuth/session', `${role}.json`);
         this.role = role;
         await loginAndSaveSession(role);
         this.browser = await getBrowserInstance();
@@ -66,7 +60,9 @@ export class CustomWorld extends World {
         this.basePage = new BasePage(this.page);
         this.dashboardPage = new DashboardPage(this.page);
         this.headerPage = new HeaderPage(this.page);
+        this.claimDetailPage = new ClaimDetailPage(this.page);
     }
+
 }
 
 setWorldConstructor(CustomWorld);
