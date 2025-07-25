@@ -1,17 +1,5 @@
-import {
-    setWorldConstructor,
-    setDefaultTimeout,
-    IWorldOptions,
-    World,
-} from "@cucumber/cucumber";
-import {
-    Browser,
-    BrowserContext,
-    Page,
-    chromium,
-    firefox,
-    webkit,
-} from "playwright";
+import { setWorldConstructor, setDefaultTimeout, IWorldOptions, World } from "@cucumber/cucumber";
+import { Browser, BrowserContext, Page } from "playwright";
 import { config, Role } from "../support/config";
 import { loginAndSaveSession } from "../saveAuth/saveStorage";
 import DashboardPage from "../pages/DashboardPage";

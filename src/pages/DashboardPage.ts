@@ -36,10 +36,7 @@ class DashboardPage extends BasePage {
         await expect.soft(this.ddlOption(id, option)).toHaveCount(1);
     }
 
-    async SelectDropdownOption(
-        fieldName: string,
-        option: string,
-    ): Promise<void> {
+    async SelectDropdownOption(fieldName: string, option: string): Promise<void> {
         let id = dropdownFieldMap[fieldName];
         await this.ddlKeyword(id).selectOption({ label: option });
         const isSelected = await this.ddlOption(id, option).evaluate(
