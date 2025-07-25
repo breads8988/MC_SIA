@@ -33,7 +33,7 @@ report/
 .vscode/
 
 # SaveAuth
-SaveAuth.*
+saveAuth.*
 
 # System files
 .DS_Store
