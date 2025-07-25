@@ -1,19 +1,15 @@
 // cucumber.config.js
 module.exports = {
-  default: {
-    require: [
-      './src/**/*.ts',
-    ],
-    "requireModule": [
-      "ts-node/register"
-    ],
-    format: [
-      'json:report/cucumber-report.json',
-      '@cucumber/pretty-formatter'
-    ],
-    paths: ['src/features/**/*.feature'],
-    tags: '',
-    parallel: 1,
-    "publishQuiet": false,
-  },
+    default: {
+        require: ["./src/**/*.ts"],
+        requireModule: ["ts-node/register"],
+        format: [
+            "json:report/cucumber-report.json",
+            "@cucumber/pretty-formatter",
+        ],
+        paths: ["src/features/**/*.feature"],
+        tags: "",
+        parallel: 1,
+        publishQuiet: false,
+    },
 };
