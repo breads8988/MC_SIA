@@ -9,7 +9,10 @@ class BasePage {
   }
 
   //#region Dynamic XPath locators
+//button
+  generalButton = (fieldName: string) => this.page.locator(`//*[contains(text(),"${fieldName}")]`);
 
+ 
   // General fields
   placeholderGeneralFieldName = (placeholder: string) => this.page.locator(`//input[@placeholder="${placeholder}"]`);
   txtGeneralFieldName = (fieldName: string) => this.page.locator(`//label[normalize-space(text())="${fieldName}"]`);
@@ -193,6 +196,9 @@ class BasePage {
     await expect.soft(this.alertMessage(message)).toBeHidden();
   }
   //#endregion
+
+
+  
 }
 
 export default BasePage;

@@ -15,7 +15,7 @@ Feature: Dashboard Function
             | V Treatment      |
             | V Status         |
 
-    @dashboard
+    @dashboard5
     Scenario: I select dropdown option
         Given I login as "bo"
         #When I open the dropdown menu

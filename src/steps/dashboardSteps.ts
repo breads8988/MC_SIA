@@ -8,6 +8,8 @@ When('I open the {string} dropdown', async function (this: CustomWorld, fieldNam
 
 When('I select {string} option in the {string} dropdown', async function (this: CustomWorld, option: string, fieldName: string) {
   await this.dashboardPage.SelectDropdownOption(fieldName, option);
+  await this.page.waitForTimeout(5000);
+ 
 });
 
 Then('I verify option list in the {string} dropdown', async function (this: CustomWorld, fieldName: string, dataTable: DataTable) {

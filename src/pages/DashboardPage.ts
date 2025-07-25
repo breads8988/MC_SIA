@@ -28,8 +28,8 @@ class DashboardPage extends BasePage {
   }
 
   async SelectDropdownOption(fieldName: string, option: string): Promise<void> {
-    let id = dropdownFieldMap[fieldName];
-    await this.ddlKeyword(id).selectOption({ label: option });
+    let id = dropdownFieldMap[fieldName];console.log(id,"and",option);
+    await this.ddlKeyword(id).selectOption({ label: option });console.log("h5");
     const isSelected = await this.ddlOption(id, option).evaluate((el: HTMLOptionElement) => el.selected);
     expect(isSelected).toBe(true);
   }

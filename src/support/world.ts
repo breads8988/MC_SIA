@@ -5,6 +5,8 @@ import { loginAndSaveSession } from '../saveAuth/saveStorage';
 import DashboardPage from '../pages/DashboardPage';
 import BasePage from '../pages/BasePage';
 import HeaderPage from '../pages/HeaderPage';
+import ClaimDetailPage from '../pages/ClaimDetailPage';
+
 import { getBrowserInstance } from '../support/browserFactory';
 import path from 'path';
 // Set default timeout for all steps
@@ -19,6 +21,7 @@ export class CustomWorld extends World {
   dashboardPage!: DashboardPage;
   basePage!: BasePage;
   headerPage!: HeaderPage;
+  claimDetailPage!: ClaimDetailPage;
 
   config = config;
   
@@ -56,6 +59,7 @@ export class CustomWorld extends World {
     this.basePage = new BasePage(this.page);
     this.dashboardPage = new DashboardPage(this.page);
     this.headerPage = new HeaderPage(this.page);
+    this.claimDetailPage = new ClaimDetailPage(this.page);
   }
   
 }

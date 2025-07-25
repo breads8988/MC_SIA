@@ -1,0 +1,59 @@
+{
+  "cookies": [
+    {
+      "name": "twk_idm_key",
+      "value": "PMP9gLC2Yxd403zfNh0wS",
+      "domain": "sia-qa.motionscloud.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "_singapore_airline_session",
+      "value": "8R08nHhUe%2BzHW8j4A4XMVmL9nqG9jSu2rdaNg7wybu9ly7J4aysydbI5XrnlN%2FqIp2jfA8oN8rPPia%2FVym57pqmHtEZHGnKhEgN3vGM4RmuhET0BltXM5Ivkb1llprVPZE%2BLM7k4yEVCS3jAH84%2Bz1rhh9bcv9zkDyGmCe9ZH8kdRSoyIBerxJOgzCdMT3NiFu%2FjSwIRWXGAWvjYt45jcBPI2QHfw3YkdHnm7GfKDbH9zFnLVsoocgp4THEYJBAe4AZ73kRaI2q9%2B21iP4%2FspUJS2tTnvuWnGlLVN%2F4X5wiWf0K87mPfsoq1R2L6awD4PQOjhP5HtZfAykKEFVpJLvJsTfJlFH4so0HlBML6F%2FYxWtgkL8tk3gBBQ1%2FDs%2FzkvpLH0goxsu2vSxk0ooM0thwkd0Pq1hcOwNhZKNRJbuRgnw4A6a37CrVVHext%2B%2FJ5v9lVQ748KhNbjhUVRv2QFMfAc1IyXSkZSJfwBbxyAa55jVicDwIDB2ttfyk9b7oHozc%3D--Nv0t5veL%2B1qFlXw5--A9ktmeoPH3Nt8qne4zobew%3D%3D",
+      "domain": "sia-qa.motionscloud.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "TawkConnectionTime",
+      "value": "0",
+      "domain": "sia-qa.motionscloud.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "twk_uuid_661bd298a0c6737bd12ba2a2",
+      "value": "%7B%22uuid%22%3A%221.2Bj6BIdwiN5fUu32MQAmXd6JoWReMdqY7tyqUe4lxlumR3LYlwJxxircjjXAaG7eNSVCVtojDFbeEh5vEbQiq0tE2X1sWVS1uxO4bEwRLTkx5TC4rJzmTgDQTuX%22%2C%22version%22%3A3%2C%22domain%22%3A%22motionscloud.com%22%2C%22ts%22%3A1753418344072%7D",
+      "domain": ".motionscloud.com",
+      "path": "/",
+      "expires": 1768970344,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://sia-qa.motionscloud.com",
+      "localStorage": [
+        {
+          "name": "twk_token_661bd298a0c6737bd12ba2a2",
+          "value": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InZpc2l0b3ItYXBwbGljYXRpb24tc2VydmVyLTIwMjEwMjIifQ.eyJwaWQiOiI2NjFiZDI5OGEwYzY3MzdiZDEyYmEyYTIiLCJ2aWQiOiI2NjFiZDI5OGEwYzY3MzdiZDEyYmEyYTItZFo5VHcwYUIxQ04zUGhoR1pTMnRXIiwic2lkIjoiNjg4MzBhNjdkMWUwZjMwNjA2NGE4N2ZjIiwiaWF0IjoxNzUzNDE4MzQ0LCJleHAiOjE3NTM0MjAxNDQsImp0aSI6Ii0xZVg3SkdpakJPYlhRaFRkelBxMSJ9.rN7Z4uVgNN0XQgdpDCEmUOSKcLJUmJmCM_BCaYzgI3RS8CWKh_2nebiyNuzUHqCxTcvTfrTosA5Uud5TDcTOKA"
+        },
+        {
+          "name": "twk_661bd298a0c6737bd12ba2a2",
+          "value": "vsb49.tawk.to::cf"
+        }
+      ]
+    }
+  ]
+}
