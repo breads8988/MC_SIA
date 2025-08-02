@@ -9,7 +9,7 @@ const defaultCreateNewClaim = {
 
 export const claimPayload = {
     create: (params?: Partial<typeof defaultCreateNewClaim>) => {
-        let payload = merge({}, defaultCreateNewClaim, params);
+        let payload = merge({}, defaultCreateNewClaim, params || {});
         console.log(`payload`, payload);
         return payload;
     },
