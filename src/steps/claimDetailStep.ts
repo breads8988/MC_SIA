@@ -5,6 +5,7 @@ import { Utils } from '../common/utils/utils';
 import { Role, config } from '../support/config';
 
 When('I go to claimnumber {string}', async function (this: CustomWorld, fieldName: string) {
+    await this.dashboardPage.SelectDropdownOption('filter_attribute_name', "WorldTracer No.");
     await this.claimDetailPage.VerifyClaimdetail(fieldName);
 });
 

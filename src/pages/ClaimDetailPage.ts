@@ -8,6 +8,7 @@ class ClaimDetailPage {
     this.page = page;
   }
   // Claim
+  searchClaim= (fieldName: string) => this.page.locator(`//*[contains(text(),'${fieldName}')]//following::a[1]`);
   btnViewdetailClaim= (fieldName: string) => this.page.locator(`//*[contains(text(),'${fieldName}')]//following::a[1]`);
 // Tab in claim
   btnTab = (fieldName: string) => this.page.locator(`//*[@id="tab-html-id"]//span[contains(text(),'${fieldName}')]`);
@@ -96,6 +97,8 @@ const checkisVisible = await this.IRcheckedbox().isVisible();
   // }  
   // Viewdetail claim
   async VerifyClaimdetail(fieldName: any): Promise<void> {
+  await this.searchClaim(fieldName).click();
+
     await this.btnViewdetailClaim(fieldName).click();
   }
 }
