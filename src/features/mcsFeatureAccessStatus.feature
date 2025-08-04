@@ -4,6 +4,10 @@ Feature: Test Common Function
         Given I login as "MCS_Admin"
         When I open the dropdown menu
         And I click the "Insurer" menu option
-        And I open the "QA UAT NEW" insurer details
+        And I open the "<insurer_name>" insurer details
         And I select "Feature Access"  option in left sidebar
-        Then The settings for "QA UAT NEW" should match expected state
+        Then The settings for "<insurer_name>" should match expected state
+        Examples:
+            | insurer_name       |
+            | QA UAT NEW         |
+            | QA Test Automation |
