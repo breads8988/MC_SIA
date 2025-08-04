@@ -44,7 +44,7 @@ export const loginAndSaveSession = async (role: Role) => {
     const context = await browser.newContext({ viewport: null });
     const page = await context.newPage();
 
-    await page.goto(config.baseUrl + "/users/sign_in");
+    await page.goto(config.baseUrl + "/users/sign_in?locale=en");
     await page.fill("#user_email", creds.username);
     await page.fill("#user_password", creds.password);
     await page.click('input[type="submit"]');

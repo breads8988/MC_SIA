@@ -21,6 +21,10 @@ export const config = {
             username: process.env.USERNAME_STAFF!,
             password: process.env.PASSWORD_STAFF!,
         },
+        MCS_Admin: {
+            username: process.env.USERNAME_MCS_ADMIN!,
+            password: process.env.PASSWORD_MCS_ADMIN!,
+        },
     },
 } as const;
 export type Role = keyof typeof config.credentials;

@@ -161,10 +161,7 @@ class BasePage {
         await this.txtGeneralInputField(fieldName).click();
     }
 
-    async FillInGeneralInputField(
-        fieldName: string,
-        value: string | null,
-    ): Promise<void> {
+    async FillInGeneralInputField(fieldName: string, value: string | null): Promise<void> {
         if (value !== null) {
             await this.txtGeneralInputField(fieldName).waitFor({
                 state: "visible",
