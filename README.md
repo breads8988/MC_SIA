@@ -5,3 +5,4 @@
 "generate-report": "node generate-html-report.js",
 "test:with-report": "npm run test && npm run generate-report"
 },
+test
